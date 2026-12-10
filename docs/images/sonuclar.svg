@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 210" width="1280" height="210" role="img" aria-label="Test sonuçları: 1140 isteğin 1140'ı başarılı, 0 kayıp sipariş, 0 veri kaybı, yaklaşık 15 saniyede sürüm geçişi">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1e1b4b" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">
+
+    <g transform="translate(10 15)" filter="url(#sh)">
+      <rect width="295" height="180" rx="24" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+      <text x="147" y="42" font-size="15" font-weight="700" fill="#15803d" letter-spacing="1">KESİNTİSİZ GÜNCELLEME</text>
+      <text x="147" y="105" font-size="54" font-weight="800" fill="#14532d">1140/1140</text>
+      <text x="147" y="140" font-size="16" fill="#166534">istek başarılı, 0 hata</text>
+      <text x="147" y="162" font-size="13" fill="#4d7c0f">product güncellenirken</text>
+    </g>
+
+    <g transform="translate(330 15)" filter="url(#sh)">
+      <rect width="295" height="180" rx="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <text x="147" y="42" font-size="15" font-weight="700" fill="#b45309" letter-spacing="1">MESAJ KUYRUĞU</text>
+      <text x="147" y="105" font-size="54" font-weight="800" fill="#78350f">0</text>
+      <text x="147" y="140" font-size="16" fill="#92400e">kayıp sipariş</text>
+      <text x="147" y="162" font-size="13" fill="#a16207">payment kapalıyken bile</text>
+    </g>
+
+    <g transform="translate(650 15)" filter="url(#sh)">
+      <rect width="295" height="180" rx="24" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="2"/>
+      <text x="147" y="42" font-size="15" font-weight="700" fill="#0369a1" letter-spacing="1">KALICI VERİ</text>
+      <text x="147" y="105" font-size="54" font-weight="800" fill="#0c4a6e">0</text>
+      <text x="147" y="140" font-size="16" fill="#075985">veri kaybı</text>
+      <text x="147" y="162" font-size="13" fill="#0369a1">servisler yeniden başlasa da</text>
+    </g>
+
+    <g transform="translate(970 15)" filter="url(#sh)">
+      <rect width="300" height="180" rx="24" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+      <text x="150" y="42" font-size="15" font-weight="700" fill="#be185d" letter-spacing="1">SÜRÜM GEÇİŞİ</text>
+      <text x="150" y="105" font-size="54" font-weight="800" fill="#831843">~15 sn</text>
+      <text x="150" y="140" font-size="16" fill="#9d174d">v1 → v2 yayında</text>
+      <text x="150" y="162" font-size="13" fill="#be185d">cart ve payment etkilenmedi</text>
+    </g>
+  </g>
+</svg>

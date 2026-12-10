@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" role="img" aria-label="Bulut E-Ticaret Mikroservis Mimarisi - Bulut Bilişim Proje 6">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="0.55" stop-color="#fce7f3"/>
+      <stop offset="1" stop-color="#ede9fe"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f5ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#6d28d9" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="380" rx="28" fill="url(#bg)"/>
+
+  <!-- yumuşak arka plan baloncukları -->
+  <circle cx="1210" cy="40" r="70" fill="#c7d2fe" opacity="0.35"/>
+  <circle cx="60" cy="350" r="90" fill="#fbcfe8" opacity="0.35"/>
+  <circle cx="660" cy="-10" r="60" fill="#bae6fd" opacity="0.4"/>
+
+  <!-- küçük yıldızlar -->
+  <g fill="#f472b6" opacity="0.7">
+    <path d="M610 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+    <path d="M1230 300 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+  </g>
+  <g fill="#818cf8" opacity="0.7">
+    <path d="M700 320 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+    <path d="M36 32 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+  </g>
+
+  <!-- başlık bloğu -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <rect x="70" y="62" width="250" height="36" rx="18" fill="#ffffff" opacity="0.85"/>
+    <text x="195" y="86" text-anchor="middle" font-size="16" font-weight="600" fill="#7c3aed">☁ Bulut Bilişim · Proje 6</text>
+
+    <text x="70" y="162" font-size="56" font-weight="800" fill="#1e1b4b">Bulut E-Ticaret</text>
+    <text x="70" y="226" font-size="44" font-weight="700" fill="#db2777">Mikroservis Mimarisi</text>
+
+    <text x="72" y="270" font-size="19" fill="#475569">Azure Container Apps · Service Bus · Cosmos DB · API Management</text>
+
+    <g transform="translate(70 300)">
+      <rect width="300" height="40" rx="20" fill="#1e1b4b"/>
+      <text x="150" y="26" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Nisa Naz Korkmaz · 231118006</text>
+    </g>
+  </g>
+
+  <!-- illüstrasyon: bulut ve içindeki konteynerler -->
+  <g transform="translate(720 40)" filter="url(#shadow)">
+    <path d="M70 230 C10 230 0 160 55 150 C45 90 120 60 165 100 C190 40 290 40 315 105 C370 80 440 115 425 175 C480 185 475 240 420 240 Z" fill="url(#cloud)"/>
+  </g>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" text-anchor="middle">
+    <!-- product -->
+    <g transform="translate(800 165)">
+      <rect width="104" height="78" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5"/>
+      <path d="M34 16 h36 l-4 24 h-28 z" fill="#3b82f6" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M44 16 v-3 a8 8 0 0 1 16 0 v3" fill="none" stroke="#3b82f6" stroke-width="3"/>
+      <text x="52" y="60" font-size="14" fill="#1e3a8a">product</text>
+    </g>
+    <!-- cart -->
+    <g transform="translate(925 165)">
+      <rect width="104" height="78" rx="16" fill="#fce7f3" stroke="#ec4899" stroke-width="2.5"/>
+      <path d="M33 14 h7 l6 20 h24 l5 -14 h-31" fill="none" stroke="#ec4899" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="50" cy="40" r="3.5" fill="#ec4899"/>
+      <circle cx="66" cy="40" r="3.5" fill="#ec4899"/>
+      <text x="52" y="64" font-size="14" fill="#831843">cart</text>
+    </g>
+    <!-- payment -->
+    <g transform="translate(1050 165)">
+      <rect width="104" height="78" rx="16" fill="#dcfce7" stroke="#22c55e" stroke-width="2.5"/>
+      <rect x="32" y="12" width="40" height="26" rx="5" fill="none" stroke="#22c55e" stroke-width="3"/>
+      <rect x="32" y="19" width="40" height="5" fill="#22c55e"/>
+      <text x="52" y="60" font-size="14" fill="#14532d">payment</text>
+    </g>
+
+    <!-- gateway rozeti -->
+    <g transform="translate(905 92)">
+      <rect width="250" height="38" rx="19" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+      <text x="125" y="25" font-size="15" fill="#4c1d95">API Gateway</text>
+    </g>
+    <path d="M1030 130 L852 165 M1030 130 L977 165 M1030 130 L1102 165" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity="0.7"/>
+
+    <!-- akış okları: cart -> kuyruk -> payment -> Cosmos DB -->
+    <g fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round">
+      <path d="M965 245 C960 270 950 285 945 298"/>
+      <path d="M1010 310 C1040 300 1050 270 1062 247"/>
+    </g>
+    <path d="M940 291 l5 8 4 -9" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1055 252 l7 -6 2 9" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- kuyruk ve veritabanı -->
+    <g transform="translate(860 300)">
+      <rect width="150" height="34" rx="17" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="28" cy="17" r="5" fill="#f59e0b"/>
+      <circle cx="44" cy="17" r="5" fill="#f59e0b" opacity="0.7"/>
+      <circle cx="60" cy="17" r="5" fill="#f59e0b" opacity="0.4"/>
+      <text x="102" y="23" font-size="14" fill="#78350f">kuyruk</text>
+    </g>
+    <g transform="translate(1075 292)">
+      <ellipse cx="45" cy="10" rx="45" ry="10" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2"/>
+      <path d="M0 10 v30 a45 10 0 0 0 90 0 v-30" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2"/>
+      <text x="45" y="38" font-size="14" fill="#134e4a">Cosmos DB</text>
+    </g>
+  </g>
+</svg>
