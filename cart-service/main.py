@@ -3,15 +3,24 @@ import json
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from azure.servicebus import ServiceBusClient, ServiceBusMessage
+from azure.cosmos import CosmosClient
+from azure.cosmos.exceptions import CosmosResourceNotFoundError
 
-app = FastAPI(title="Cart Service", version="v2")
+app = FastAPI(title="Cart Service", version="v3")
 
-# Service Bus baglanti dizesi ortam degiskeninden okunur (kodda sir yok).
 SERVICEBUS_CONNECTION = os.getenv("SERVICEBUS_CONNECTION", "")
+COSMOS_CONNECTION = os.getenv("COSMOS_CONNECTION", "")
 QUEUE_NAME = "orders"
 
-# Sepetleri bellekte tutuyoruz.
-carts = {}
+# Cosmos DB baglantisi: sepetler artik bellekte degil, veritabaninda tutuluyor.
+container = None
+if COSMOS_CONNECTION:
+    cosmos = CosmosClient.from_connection_string(COSMOS_CONNECTION)
+    container = cosmos.get_database_client("ecommerce").get_container_client("carts")
+else:
+    print("UYARI: COSMOS_CONNECTION tanimli degil, sepetler bellekte tutulacak.")
+
+memory_carts = {}  # Sadece yerel testte (Cosmos yokken) kullanilir.
 
 
 class CartItem(BaseModel):
@@ -19,17 +28,35 @@ class CartItem(BaseModel):
     quantity: int = 1
 
 
+def load_items(user_id: str) -> list:
+    # Kullanicinin sepetindeki urunleri getirir.
+    if container:
+        try:
+            doc = container.read_item(item=user_id, partition_key=user_id)
+            return doc.get("items", [])
+        except CosmosResourceNotFoundError:
+            return []
+    return memory_carts.get(user_id, [])
+
+
+def save_items(user_id: str, items: list):
+    # Sepeti kaydeder. Her kullanicinin sepeti tek bir dokumandir (id = user_id).
+    if container:
+        container.upsert_item({"id": user_id, "user_id": user_id, "items": items})
+    else:
+        memory_carts[user_id] = items
+
+
 def send_order_to_queue(order: dict):
     # Siparisi Service Bus 'orders' kuyruguna birakir.
     if not SERVICEBUS_CONNECTION:
-        # Baglanti yoksa (yerel test) sessizce gec.
         print("UYARI: SERVICEBUS_CONNECTION tanimli degil, mesaj gonderilmedi.")
         return
     with ServiceBusClient.from_connection_string(SERVICEBUS_CONNECTION) as client:
         sender = client.get_queue_sender(queue_name=QUEUE_NAME)
         with sender:
-            message = ServiceBusMessage(json.dumps(order))
-            sender.send_messages(message)
+            sender.send_messages(ServiceBusMessage(json.dumps(order)))
+    print(f"SIPARIS KUYRUGA GONDERILDI: {order['user_id']}")
 
 
 @app.get("/health")
@@ -39,42 +66,46 @@ def health():
 
 @app.get("/")
 def root():
-    return {"message": "Cart Service calisiyor", "version": "v2"}
+    return {"message": "Cart Service calisiyor", "version": "v3",
+            "storage": "cosmos" if container else "memory"}
 
 
 @app.get("/cart/{user_id}")
 def get_cart(user_id: str):
-    items = carts.get(user_id, [])
+    items = load_items(user_id)
     return {"user_id": user_id, "items": items, "count": len(items)}
 
 
 @app.post("/cart/{user_id}/items")
 def add_item(user_id: str, item: CartItem):
-    if user_id not in carts:
-        carts[user_id] = []
-    for existing in carts[user_id]:
+    items = load_items(user_id)
+    for existing in items:
         if existing["product_id"] == item.product_id:
             existing["quantity"] += item.quantity
-            return {"message": "Urun adedi guncellendi", "cart": carts[user_id]}
-    carts[user_id].append({"product_id": item.product_id, "quantity": item.quantity})
-    return {"message": "Urun sepete eklendi", "cart": carts[user_id]}
+            save_items(user_id, items)
+            return {"message": "Urun adedi guncellendi", "cart": items}
+    items.append({"product_id": item.product_id, "quantity": item.quantity})
+    save_items(user_id, items)
+    return {"message": "Urun sepete eklendi", "cart": items}
 
 
 @app.delete("/cart/{user_id}/items/{product_id}")
 def remove_item(user_id: str, product_id: int):
-    if user_id not in carts:
+    items = load_items(user_id)
+    if not items:
         raise HTTPException(status_code=404, detail="Sepet bulunamadi")
-    carts[user_id] = [i for i in carts[user_id] if i["product_id"] != product_id]
-    return {"message": "Urun sepetten cikarildi", "cart": carts[user_id]}
+    items = [i for i in items if i["product_id"] != product_id]
+    save_items(user_id, items)
+    return {"message": "Urun sepetten cikarildi", "cart": items}
 
 
 @app.post("/cart/{user_id}/checkout")
 def checkout(user_id: str):
-    # Sepeti onaylar ve siparisi KUYRUGA birakir.
-    items = carts.get(user_id, [])
+    # Sepeti onaylar, siparisi kuyruga birakir ve sepeti bosaltir.
+    items = load_items(user_id)
     if not items:
         raise HTTPException(status_code=400, detail="Sepet bos")
     order = {"user_id": user_id, "items": items}
-    send_order_to_queue(order)   # <-- kuyruga mesaj gonderiliyor
-    carts[user_id] = []          # sepeti bosalt
+    send_order_to_queue(order)
+    save_items(user_id, [])
     return {"message": "Siparis alindi ve odeme kuyruguna gonderildi", "order": order}
