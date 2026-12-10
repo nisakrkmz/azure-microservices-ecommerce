@@ -226,6 +226,10 @@ foreach ($s in $etiketler.Keys) {
 az servicebus namespace create -g rg-ecommerce-demo -n sb-ecommerce-231118006 --location switzerlandnorth --sku Basic
 az servicebus queue create -g rg-ecommerce-demo --namespace-name sb-ecommerce-231118006 -n orders
 
+# En az yetki: cart yalnizca gonderir, payment yalnizca okur
+az servicebus namespace authorization-rule create -g rg-ecommerce-demo --namespace-name sb-ecommerce-231118006 -n cart-send --rights Send
+az servicebus namespace authorization-rule create -g rg-ecommerce-demo --namespace-name sb-ecommerce-231118006 -n payment-listen --rights Listen
+
 az cosmosdb create -n cosmos-231118006-polandcentral -g rg-ecommerce-demo --locations regionName=polandcentral failoverPriority=0 isZoneRedundant=False --enable-free-tier true --default-consistency-level Session
 az cosmosdb sql database create --account-name cosmos-231118006-polandcentral -g rg-ecommerce-demo -n ecommerce --throughput 400
 az cosmosdb sql container create --account-name cosmos-231118006-polandcentral -g rg-ecommerce-demo --database-name ecommerce -n payments --partition-key-path "/user_id"
@@ -238,7 +242,8 @@ az cosmosdb sql container create --account-name cosmos-231118006-polandcentral -
 az containerapp env create -n ecommerce-env -g rg-ecommerce-demo --location switzerlandnorth
 
 $acrpass    = (az acr credential show -n acrecommerce231118006 --query "passwords[0].value" -o tsv).Trim()
-$sbconn     = az servicebus namespace authorization-rule keys list -g rg-ecommerce-demo --namespace-name sb-ecommerce-231118006 -n RootManageSharedAccessKey --query primaryConnectionString -o tsv
+$cartsb     = az servicebus namespace authorization-rule keys list -g rg-ecommerce-demo --namespace-name sb-ecommerce-231118006 -n cart-send --query primaryConnectionString -o tsv
+$paysb      = az servicebus namespace authorization-rule keys list -g rg-ecommerce-demo --namespace-name sb-ecommerce-231118006 -n payment-listen --query primaryConnectionString -o tsv
 $cosmosconn = az cosmosdb keys list --type connection-strings -n cosmos-231118006-polandcentral -g rg-ecommerce-demo --query "connectionStrings[0].connectionString" -o tsv
 
 # product-service (bağlantı bilgisi gerektirmez)
@@ -247,12 +252,14 @@ az containerapp create -n product-service -g rg-ecommerce-demo --environment eco
   --registry-server acrecommerce231118006.azurecr.io --registry-username acrecommerce231118006 --registry-password $acrpass `
   --min-replicas 1
 
-# cart-service ve payment-service (kuyruk ve veritabanı bağlantıları secret olarak verilir)
-foreach ($s in "cart-service","payment-service") {
+# cart-service ve payment-service (kuyruk ve veritabanı bağlantıları secret olarak verilir;
+# her servis Service Bus'a yalnızca kendi kısıtlı anahtarıyla bağlanır)
+$sbAnahtarlari = @{ "cart-service" = $cartsb; "payment-service" = $paysb }
+foreach ($s in $sbAnahtarlari.Keys) {
   az containerapp create -n $s -g rg-ecommerce-demo --environment ecommerce-env `
     --image acrecommerce231118006.azurecr.io/${s}:v4 --target-port 8000 --ingress external `
     --registry-server acrecommerce231118006.azurecr.io --registry-username acrecommerce231118006 --registry-password $acrpass `
-    --min-replicas 1 --secrets "sbconn=$sbconn" "cosmosconn=$cosmosconn" `
+    --min-replicas 1 --secrets "sbconn=$($sbAnahtarlari[$s])" "cosmosconn=$cosmosconn" `
     --env-vars "SERVICEBUS_CONNECTION=secretref:sbconn" "COSMOS_CONNECTION=secretref:cosmosconn" "PYTHONUNBUFFERED=1"
 }
 ```
@@ -387,6 +394,8 @@ payment  toplam:  380  basarili:  380  hatali:   0
 - **Yalnızca HTTPS.** Container Apps ve API Management yalnızca HTTPS üzerinden erişime açıktır (`allowInsecure: false`, `--protocols https`).
 - **Özel imaj deposu.** İmajlar herkese açık değildir; ACR'den yalnızca kimlik bilgisiyle çekilebilir.
 - **Hesap güvenliği.** Okul hesabında çok faktörlü kimlik doğrulama (MFA) zorunludur; Azure CLI işlemleri MFA ile doğrulanmış oturumla yapıldı.
+- **En az yetki ilkesi.** Her servis Service Bus'a yalnızca ihtiyaç duyduğu yetkiyle bağlanır: cart-service'in anahtarı (`cart-send`) sadece mesaj **gönderebilir**, payment-service'in anahtarı (`payment-listen`) sadece mesaj **okuyabilir**. Tam yetkili ana anahtar (`RootManageSharedAccessKey`) hiçbir serviste kullanılmaz. Bir servisin anahtarı ele geçirilse bile saldırgan kuyruğu yönetemez veya silemez.
+- **Anahtar yenileme (rotation).** Geliştirme sırasında ACR parolası ve Service Bus ana anahtarı açığa çıktığı için tümü yenilendi. Yenileme kesintisiz yapıldı: önce kullanılmayan ikinci parola yenilenip servislere verildi, servisler yeni sürümle yeniden başlatıldı, uçtan uca test başarıyla geçtikten sonra eski parola ve anahtarlar geçersiz kılındı. Eski anahtarlar iptal edildikten sonra yapılan ikinci test de başarılı oldu; sistemin eski anahtarlara hiçbir bağımlılığı kalmadı.
 - **Bütçe uyarısı.** Beklenmeyen harcamalara karşı bütçe alarmı kuruldu.
 
 Bilinen eksikler Bölüm 10'da listelenmiştir.
@@ -408,6 +417,8 @@ Bilinen eksikler Bölüm 10'da listelenmiştir.
 | Servis yeniden başlayınca sepet ve ödemeler kayboluyordu | Veriler konteyner belleğinde tutuluyordu | Cosmos DB entegrasyonu yapıldı (Bölüm 6.2) |
 | Başarısız güncellemelerden sonra uygulama "imaj bulunamadı" hatasında takıldı | Uygulama bozuk bir sürüm durumunda kalmıştı | Uygulama silinip aynı adla yeniden oluşturuldu; adres değişmedi |
 | `revision restart` çalışmadı | Express ortamı desteklemiyor | Uygulama durdurup başlatma (stop/start) kullanıldı |
+| ACR parolası ve Service Bus anahtarı geliştirme sırasında açığa çıktı | Hata ayıklama çıktılarında görünmeleri | Tümü kesintisiz şekilde yenilendi; servislere kısıtlı yetkili ayrı anahtarlar verildi (Bölüm 8) |
+| Secret değişikliği çalışan servise yansımadı | Container Apps secret'ları konteyner başlarken okur | Ortam değişkeni güncellenerek yeni sürüm başlatıldı; servis kesintiye uğramadı |
 
 ---
 
@@ -415,7 +426,7 @@ Bilinen eksikler Bölüm 10'da listelenmiştir.
 
 - **Servisler gateway dışından da erişilebilir.** Container Apps adresleri hâlâ herkese açık; bir istemci gateway'i atlayarak servislere doğrudan ulaşabilir. Üretim ortamında servisler iç ağa (internal ingress) alınmalı veya yalnızca gateway'den gelen trafiğe izin verilmelidir.
 - **Kimlik doğrulama yok.** API'ler anahtarsız açık. API Management abonelik anahtarı ve istek sınırlama (rate limit) politikası eklenebilir.
-- **Geniş yetkili anahtarlar.** Service Bus için tam yetkili `RootManageSharedAccessKey` kullanıldı. cart-service için yalnızca *Send*, payment-service için yalnızca *Listen* yetkili ayrı anahtarlar tanımlanmalıdır. Uzun vadede Key Vault ve managed identity tercih edilmelidir.
+- **Bağlantı dizeleri hâlâ anahtar tabanlı.** Servisler kısıtlı yetkili anahtarlar kullanıyor, ancak en iyi uygulama anahtarsız kimlik doğrulamadır. Express ortamı managed identity'yi tam desteklemediği için bu adım atılamadı; standart bir ortamda anahtarlar Key Vault'a taşınmalı veya managed identity kullanılmalıdır. ACR erişimi için de yönetici kullanıcısı yerine managed identity tercih edilmelidir.
 - **Ürün kataloğu kodda.** product-service ürünleri bellekte tutuyor; katalog da Cosmos DB'ye taşınabilir.
 - **Bölgeler arası dağılım.** Gateway, servisler ve veritabanı üç farklı bölgede. Kısıtlar kalkarsa hepsi tek bölgede toplanmalıdır.
 - **Otomatik dağıtım hattı yok.** GitHub Actions ile her `push`'ta imajın derlenip dağıtılması sağlanabilir.
