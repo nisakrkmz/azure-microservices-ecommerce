@@ -23,7 +23,6 @@ Nisa Naz Korkmaz · 231118006
 
 [🚀 Canlı API](https://apim-231118006-austriaeast.azure-api.net/product/products) &nbsp;·&nbsp;
 [🎬 Demo videosu](https://www.youtube.com/watch?v=hlau7IMvWFE) &nbsp;·&nbsp;
-[📊 Sunum (PDF)](docs/sunum.pdf) &nbsp;·&nbsp;
 [🏗️ Mimari](#mimari) &nbsp;·&nbsp;
 [🧪 Testler](#testler)
 
