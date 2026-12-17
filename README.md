@@ -23,6 +23,7 @@ Nisa Naz Korkmaz · 231118006
 
 [🚀 Canlı API](https://apim-231118006-austriaeast.azure-api.net/product/products) &nbsp;·&nbsp;
 [🎬 Demo videosu](https://www.youtube.com/watch?v=hlau7IMvWFE) &nbsp;·&nbsp;
+[Sunum dosyası](docs/sunum.pdf) &nbsp;·&nbsp;
 [🏗️ Mimari](#mimari) &nbsp;·&nbsp;
 [🧪 Testler](#testler)
 
@@ -599,8 +600,7 @@ payment  toplam:  380  basarili:  380  hatali:   0
 | ⏱️ Güncelleme komutundan yeni sürümün yayına girmesine | **~15 saniye** |
 | 🛒💳 cart ve payment'ın etkilenmesi | **Yok** |
 
-<!-- TODO: Videoda testi tekrar çalıştırırken ekran görüntüsünü alıp aşağıdaki satırın başındaki işareti kaldırın -->
-<!-- <p align="center"><img src="docs/images/kesintisiz-test.png" alt="Kesintisiz güncelleme testi" width="90%"></p> -->
+<p align="center"><img src="docs/images/kesintisiz-test.png" alt="Kesintisiz güncelleme testi" width="90%"><br><sub>Video çekimi sırasında tekrarlanan test (90 sn): v1 → v2 geçişi, 420 istek, 0 hata</sub></p>
 
 > [!NOTE]
 > **Neden kesinti olmadı?** Container Apps yeni sürümü önce ayrı bir kopya olarak başlatır; yeni kopya hazır olana kadar trafik eski sürümde kalır, ardından trafik yeni sürüme aktarılır ve eski kopya kapatılır. `min-replicas 1` ayarı servisin hiçbir anda sıfır kopyaya düşmemesini sağlar. Mikroservis yapısı sayesinde güncelleme yalnızca product-service'i etkiler.
@@ -613,7 +613,6 @@ payment  toplam:  380  basarili:  380  hatali:   0
 
 > [!IMPORTANT]
 > Rakamlar **10 Aralık 2026** itibarıyladır. Azure maliyet verisini 8-24 saat gecikmeyle işler.
-> **TODO:** Teslimden önce Maliyet analizi ekranından son rakamları alıp tabloyu ve görüntüyü güncelleyin.
 
 | Servis | Ücretlendirme modeli | Ücretsiz kısım | 10 Aralık itibarıyla |
 |---|---|---|---:|
@@ -816,9 +815,6 @@ timeline
 <a id="yapay-zeka"></a>
 
 ## 🤖 12. Yapay zekâ kullanım beyanı
-
-> [!CAUTION]
-> **TODO:** Bu bölümü kendi deneyiminize göre gözden geçirip kendi cümlelerinizle düzenleyin.
 
 Bu projede **Claude (Anthropic)** yapay zekâ asistanı kullanılmıştır. Kullanıldığı kısımlar:
 
