@@ -2,8 +2,6 @@
 
 <img src="docs/images/banner.svg" alt="Bulut E-Ticaret Mikroservis Mimarisi" width="100%">
 
-<br/>
-
 ![Microsoft Azure](https://img.shields.io/badge/Microsoft%20Azure-0078D4?style=for-the-badge)
 ![Container Apps](https://img.shields.io/badge/Container%20Apps-7C3AED?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
@@ -19,14 +17,9 @@
 
 **Bulut Bilişim · Proje 6 · Yönetilen konteyner servisinde mikroservis e-ticaret uygulaması**
 
-Nisa Naz Korkmaz · 231118006
+Nisa Naz Korkmaz · 231118006 · Samsun Üniversitesi
 
-[🚀 Canlı API](https://apim-231118006-austriaeast.azure-api.net/product/products) &nbsp;·&nbsp;
-[🎬 Demo videosu](https://www.youtube.com/watch?v=hlau7IMvWFE) &nbsp;·&nbsp;
-[Sunum dosyası](docs/sunum.pdf) &nbsp;·&nbsp;
-[🏗️ Mimari](#mimari) &nbsp;·&nbsp;
-[🧪 Testler](#testler)
-
+[🚀 Canlı API](https://apim-231118006-austriaeast.azure-api.net/product/products) · [🎬 Demo videosu](https://www.youtube.com/watch?v=hlau7IMvWFE) · [Sunum dosyası](docs/sunum.pdf) · [🏗️ Mimari](#mimari) · [🧪 Testler](#testler)
 
 </div>
 
@@ -36,38 +29,15 @@ Nisa Naz Korkmaz · 231118006
 
 Bu proje, küçük bir e-ticaret uygulamasını **üç bağımsız mikroservise** bölüp Microsoft Azure'un yönetilen bulut servisleri üzerinde çalıştırıyor. Kullanıcı tek bir kapıdan (API Gateway) giriyor; ürünler listeleniyor, sepet dolduruluyor, sipariş bir **mesaj kuyruğu** üzerinden ödeme servisine iletiliyor ve tüm veriler **yönetilen bir veritabanında** kalıcı olarak saklanıyor.
 
-<p align="center">
-  <img src="docs/images/sonuclar.svg" alt="Test sonuçları özeti" width="100%">
-</p>
+<p align="center"><img src="docs/images/sonuclar.svg" alt="Test sonuçları özeti" width="88%"></p>
 
-> [!TIP]
-> Uygulamayı hemen denemek için tarayıcıda şu adresi açabilirsiniz:
-> **https://apim-231118006-austriaeast.azure-api.net/product/products**
-
----
-
-## 📑 İçindekiler
-
-| | Bölüm | | Bölüm |
-|---|---|---|---|
-| 🎯 | [1. Amaç ve kapsam](#amac) | 💰 | [7. Maliyet analizi](#maliyet) |
-| 🏗️ | [2. Mimari](#mimari) | 🔐 | [8. Güvenlik](#guvenlik) |
-| ☁️ | [3. Bulut servisleri](#bulut-servisleri) | 🧩 | [9. Karşılaşılan sorunlar](#sorunlar) |
-| 🔌 | [4. Servisler ve API'ler](#servisler) | 🌱 | [10. Sınırlamalar ve geliştirme](#sinirlamalar) |
-| 🛠️ | [5. Kurulum](#kurulum) | 🗓️ | [11. Projenin hikâyesi](#hikaye) |
-| 🧪 | [6. Testler ve sonuçlar](#testler) | 🤖 | [12. Yapay zekâ kullanım beyanı](#yapay-zeka) |
-
----
+**İçindekiler:** [1. Amaç](#amac) · [2. Mimari](#mimari) · [3. Bulut servisleri](#bulut-servisleri) · [4. Servisler ve API](#servisler) · [5. Kurulum](#kurulum) · [6. Testler](#testler) · [7. Maliyet](#maliyet) · [8. Güvenlik](#guvenlik) · [9. Sorunlar](#sorunlar) · [10. Sınırlamalar](#sinirlamalar) · [11. Yapay zekâ beyanı](#yapay-zeka)
 
 <a id="amac"></a>
 
 ## 🎯 1. Amaç ve kapsam
 
-Amaç, bir uygulamayı tek parça (monolit) olarak değil, her biri kendi işinden sorumlu küçük servisler olarak tasarlamak ve bu servisleri bulutun **yönetilen** hizmetleriyle çalıştırmak. Böylece:
-
-- 🔄 Bir servis güncellenirken diğerleri çalışmaya devam eder.
-- 🛡️ Bir servis çökse bile sistemin geri kalanı ayakta kalır ve veri kaybolmaz.
-- 📈 Her servis kendi yüküne göre bağımsız ölçeklenebilir.
+Amaç, bir uygulamayı tek parça (monolit) olarak değil, her biri kendi işinden sorumlu küçük servisler olarak tasarlamak ve bu servisleri bulutun **yönetilen** hizmetleriyle çalıştırmak. Böylece bir servis güncellenirken veya çökerken diğerleri çalışmaya devam eder, veri kaybolmaz ve her servis kendi yüküne göre ölçeklenebilir.
 
 | Servis | Sorumluluğu | Verisi |
 |---|---|---|
@@ -77,18 +47,12 @@ Amaç, bir uygulamayı tek parça (monolit) olarak değil, her biri kendi işind
 
 ### Ödevde istenenler ve karşılandıkları yer
 
-| İstenen | Durum | Nerede |
-|---|:---:|---|
-| Ürün, sepet ve ödeme servisleri ayrı konteynerlerde | ✅ | [Bölüm 2](#mimari), [Bölüm 4](#servisler) |
-| İmajlar bulut konteyner kayıt deposunda | ✅ | Azure Container Registry |
-| Yönetilen API Gateway | ✅ | Azure API Management |
-| Yönetilen veritabanı | ✅ | Azure Cosmos DB |
-| Bulut mesaj kuyruğu | ✅ | Azure Service Bus |
-| Herkese açık URL'den çalışan uygulama | ✅ | [Canlı API](https://apim-231118006-austriaeast.azure-api.net/product/products) |
-| Bulut servislerini gösteren mimari diyagram | ✅ | [Bölüm 2](#mimari) |
-| Tek servis güncellenirken diğerlerinin kesintisiz çalıştığının demosu | ✅ | [Bölüm 6.3](#test-kesintisiz) · **1140 istek, 0 hata** |
-
----
+| İstenen | Durum | Nerede | İstenen | Durum | Nerede |
+|---|:---:|---|---|:---:|---|
+| Ürün, sepet ve ödeme servisleri ayrı konteynerlerde | ✅ | [Bölüm 2](#mimari), [Bölüm 4](#servisler) | Yönetilen veritabanı | ✅ | Azure Cosmos DB |
+| İmajlar bulut konteyner kayıt deposunda | ✅ | Azure Container Registry | Bulut mesaj kuyruğu | ✅ | Azure Service Bus |
+| Yönetilen API Gateway | ✅ | Azure API Management | Bulut servislerini gösteren mimari diyagram | ✅ | [Bölüm 2](#mimari) |
+| Herkese açık URL'den çalışan uygulama | ✅ | [Canlı API](https://apim-231118006-austriaeast.azure-api.net/product/products) | Tek servis güncellenirken diğerlerinin kesintisiz çalışması | ✅ | [Bölüm 6.3](#test-kesintisiz) · **1140 istek, 0 hata** |
 
 <a id="mimari"></a>
 
@@ -139,6 +103,7 @@ flowchart LR
 ### 2.2 Bir siparişin yolculuğu
 
 ```mermaid
+%%{init: {"sequence": {"mirrorActors": false}}}%%
 sequenceDiagram
     autonumber
     actor K as 👩‍💻 Kullanıcı
@@ -171,180 +136,68 @@ sequenceDiagram
 
 ### 2.3 Tasarım kararları
 
-> [!NOTE]
-> **Her servis kendi verisinin sahibi.** cart-service yalnızca `carts`, payment-service yalnızca `payments` container'ına yazar. Servisler birbirinin verisine dokunmaz; birlikte çalışmaları gerektiğinde mesaj kuyruğunu kullanırlar.
-
 | Karar | Neden? |
 |---|---|
-| 📨 **Asenkron haberleşme** | Sepet onaylanınca cart-service, payment-service'i beklemez; siparişi kuyruğa bırakıp hemen cevap verir. payment-service kapalı olsa bile sipariş kaybolmaz ([6.1](#test-kuyruk)). |
-| 🧊 **Durumsuz konteynerler** | Veri konteynerin belleğinde değil Cosmos DB'de durur. Konteyner yeniden başlasa veya yeni sürüm yayına alınsa da veri kaybolmaz ([6.2](#test-kalicilik)). |
-| 🚪 **Tek giriş noktası** | İstemciler üç ayrı adres yerine yalnızca gateway adresini bilir. Arkadaki servisler değişse bile istemci etkilenmez. |
-| 🏷️ **Sürüm bilgisi** | Her servis `/` adresinde sürümünü ve kullandığı depolamayı (`cosmos` / `memory`) döndürür. Bu küçük ayrıntı, yanlış sürümün yayına alındığı bir hatayı bulmamızı sağladı ([Bölüm 9](#sorunlar)). |
-| 💓 **Sağlık kontrolü** | Her serviste `/health` uç noktası var; bulut ve gateway testleri servisin ayakta olduğunu buradan anlar. |
-
----
+| 🗂️ **Ayrı veri sahipliği** | cart-service yalnızca `carts`, payment-service yalnızca `payments` container'ına yazar; aralarında kuyruk üzerinden haberleşirler. |
+| 📨 **Asenkron haberleşme** | cart-service siparişi kuyruğa bırakıp hemen cevap verir; payment-service kapalı olsa bile sipariş kaybolmaz ([6.1](#test-kuyruk)). |
+| 🧊 **Durumsuz konteynerler** | Veri Cosmos DB'de durur; konteyner yeniden başlasa da kaybolmaz ([6.2](#test-kalicilik)). |
+| 🚪 **Tek giriş noktası** | İstemciler yalnızca gateway adresini bilir; arkadaki servisler değişse de etkilenmez. |
+| 🏷️ **Sürüm ve sağlık bilgisi** | Her servis `/` adresinde sürümünü ve depolama türünü, `/health` adresinde ayakta olduğunu bildirir. Yanlış sürümün yayına alındığı bir hatayı bulmamızı sağladı ([Bölüm 9](#sorunlar)). |
 
 <a id="bulut-servisleri"></a>
 
 ## ☁️ 3. Bulut servisleri ve seçim gerekçeleri
 
-| | Bileşen | Azure servisi | Kaynak adı | Bölge | Katman |
-|:---:|---|---|---|---|---|
-| 📦 | Konteyner çalıştırma | Azure Container Apps | `ecommerce-env` + 3 uygulama | 🇨🇭 Switzerland North | Consumption |
-| 🏷️ | İmaj deposu | Azure Container Registry | `acrecommerce231118006` | 🇨🇭 Switzerland North | Basic |
-| 🚪 | API Gateway | Azure API Management | `apim-231118006-austriaeast` | 🇦🇹 Austria East | Consumption |
-| 🗄️ | Veritabanı | Azure Cosmos DB (NoSQL) | `cosmos-231118006-polandcentral` | 🇵🇱 Poland Central | Ücretsiz katman |
-| 📨 | Mesaj kuyruğu | Azure Service Bus | `sb-ecommerce-231118006` / `orders` | 🇨🇭 Switzerland North | Basic |
-| 📊 | Loglama | Log Analytics | otomatik oluşturuldu | 🇨🇭 Switzerland North | Kullandıkça öde |
+| Azure servisi | Kaynak adı | Neden seçildi? |
+|---|---|---|
+| 📦 **Container Apps** (Consumption) | `ecommerce-env` + 3 uygulama | Küme yönetmeden otomatik ölçekleme ve sürüm yönetimi. Her servis 0,25 vCPU, 0,5 GB; soğuk başlatmaya karşı `min-replicas 1`. |
+| 🏷️ **Container Registry** (Basic) | `acrecommerce231118006` | İmajlar herkese kapalı depoda, ayrı sürüm etiketleriyle durur; gerekirse eski sürüme dönülür. |
+| 🚪 **API Management** (Consumption) | `apim-231118006-austriaeast` | Sabit ücret yok, aylık ilk 1 milyon çağrı ücretsiz. `/*` joker işlemi yolu ilgili servise iletir. |
+| 🗄️ **Cosmos DB** (ücretsiz katman) | `cosmos-231118006-polandcentral` | 1000 RU/s ve 25 GB kalıcı ücretsiz. Bölümlendirme anahtarı `/user_id`. |
+| 📨 **Service Bus** (Basic) | `sb-ecommerce-231118006` / `orders` | En ekonomik kuyruk; mesajlar 14 gün saklanır. |
+| 📊 **Log Analytics** | otomatik oluşturuldu | Servis logları; aylık 5 GB ücretsiz. |
 
 Tüm kaynaklar tek bir kaynak grubunda (`rg-ecommerce-demo`) duruyor; proje bitince tek komutla silinebiliyor.
 
-<p align="center">
-  <img src="docs/images/kaynaklar.png" alt="Kaynak grubundaki tüm kaynaklar" width="90%"><br/>
-  <sub>📸 <code>rg-ecommerce-demo</code> kaynak grubu: türleri ve üç farklı bölge</sub>
-</p>
-
-### Neden bu servisler?
-
-<details>
-<summary><b>📦 Azure Container Apps</b>: Kubernetes'in gücü, küme yönetmeden</summary>
-
-<br/>
-
-Otomatik ölçekleme ve sürüm yönetimi sunar ama küme kurmayı, düğüm yönetmeyi gerektirmez. Her servis **0,25 vCPU ve 0,5 GB bellekle**, en az bir kopya (`min-replicas 1`) olacak şekilde çalışıyor. En az bir kopya tutmak, demolarda ilk isteğin soğuk başlatma yüzünden gecikmesini önlüyor.
-
-<img src="docs/images/containerapps.png" alt="Container Apps ortamındaki üç uygulama" width="100%">
-</details>
+<table>
+<tr>
+<td width="33%" align="center"><img src="docs/images/kaynaklar.png" alt="Kaynak grubu" width="95%"><br/><sub>📸 Kaynak grubu</sub></td>
+<td width="33%" align="center"><img src="docs/images/containerapps.png" alt="Container Apps" width="95%"><br/><sub>📸 Container Apps</sub></td>
+<td width="33%" align="center"><img src="docs/images/servicebus-yetkiler.png" alt="Service Bus ilkeleri" width="95%"><br/><sub>📸 Kısıtlı Service Bus anahtarları</sub></td>
+</tr>
+</table>
 
 <details>
-<summary><b>🏷️ Azure Container Registry</b>: imajlar için özel depo</summary>
-
-<br/>
-
-İmajlar Container Apps ile aynı bölgede, herkese kapalı bir depoda duruyor. Docker Hub'ın aksine imajlar herkese açık değil. Her servisin sürümleri ayrı etiketlerle (`v1`, `v2`...) saklanıyor; geri dönmek gerekirse eski etiket hazır.
-
-<img src="docs/images/acr.png" alt="ACR'de cart-service imajının sürüm etiketleri" width="100%">
-</details>
-
-<details>
-<summary><b>🚪 Azure API Management (Consumption)</b>: tek kapı, sabit ücret yok</summary>
-
-<br/>
-
-Saatlik sabit ücreti olmayan, çağrı başına ücretlendirilen ve aylık ilk **1 milyon çağrının ücretsiz** olduğu katman. Developer ve üzeri katmanlar saatlik ücretli olduğu için öğrenci kredisini kısa sürede tüketirdi. Her servis için bir API tanımlandı; `/*` joker işlemi gelen her yolu ilgili servise iletiyor.
-
-<img src="docs/images/apim.png" alt="API Management'taki üç API" width="100%">
-</details>
-
-<details>
-<summary><b>🗄️ Azure Cosmos DB</b>: şemasız, yönetilen belge veritabanı</summary>
-
-<br/>
-
-Ücretsiz katman **1000 RU/s ve 25 GB'ı** kalıcı olarak ücretsiz sunuyor. `ecommerce` veritabanı 400 RU/s paylaşımlı kapasiteyle oluşturuldu, `carts` ve `payments` container'ları bu kapasiteyi paylaşıyor. Bölümlendirme anahtarı `/user_id`: bir kullanıcının bütün verisi aynı bölümde duruyor, sorgular hızlı.
-</details>
-
-<details>
-<summary><b>📨 Azure Service Bus (Basic)</b>: servisler arası güvenilir mesajlaşma</summary>
-
-<br/>
-
-Sade bir kuyruk yeterli olduğu için en ekonomik katman seçildi. Mesajlar varsayılan olarak 14 gün saklanıyor; tüketen servis kapalıyken bile kaybolmuyor.
+<summary><b>📸 ACR ve API Management ekran görüntüleri</b></summary>
+<table>
+<tr>
+<td width="50%"><img src="docs/images/acr.png" alt="ACR etiketleri" width="95%"></td>
+<td width="50%"><img src="docs/images/apim.png" alt="APIM API'leri" width="95%"></td>
+</tr>
+</table>
 </details>
 
 ### 🌍 Bölge kararları
 
-> [!IMPORTANT]
-> Azure for Students aboneliğine atanmış **"Allowed resource deployment regions"** politikası yalnızca beş bölgeye izin veriyor: `switzerlandnorth`, `austriaeast`, `polandcentral`, `belgiumcentral`, `denmarkeast`.
-
-| Bileşen | Seçilen bölge | Gerekçe |
-|---|---|---|
-| Container Apps, ACR, Service Bus | 🇨🇭 İsviçre Kuzey | İzinli bölgeler arasında kaynakların sorunsuz açıldığı ilk bölge |
-| Cosmos DB | 🇵🇱 Polonya Orta | İsviçre ve Avusturya'da yüksek talep nedeniyle yeni hesap kabul edilmedi |
-| API Management | 🇦🇹 Avusturya Doğu | Consumption katmanı İsviçre ve Polonya'da sunulmadı |
-
-Bu dağılım bölgeler arası birkaç milisaniyelik ek gecikme getiriyor; demo ölçeğinde etkisi ihmal edilebilir. Kısıtlar olmasaydı tüm kaynaklar tek bölgede toplanırdı.
-
----
+Azure for Students aboneliğindeki **"Allowed resource deployment regions"** politikası yalnızca beş bölgeye izin veriyor: `switzerlandnorth`, `austriaeast`, `polandcentral`, `belgiumcentral`, `denmarkeast`. Container Apps, ACR ve Service Bus İsviçre Kuzey'de; Cosmos DB yoğunluk nedeniyle Polonya Orta'da; API Management ise Consumption katmanı nedeniyle Avusturya Doğu'da kuruldu. Bölgeler arası ek gecikme birkaç milisaniye ve demo ölçeğinde ihmal edilebilir.
 
 <a id="servisler"></a>
 
 ## 🔌 4. Servisler ve API uç noktaları
 
-Tüm servisler **Python 3.12 + FastAPI** ile yazıldı ve aynı Dockerfile yapısını kullanıyor: küçük `python:3.12-slim` taban imajı, root olmayan kullanıcı, port 8000.
+Tüm servisler **Python 3.12 + FastAPI** ile yazıldı ve aynı Dockerfile yapısını kullanıyor: `python:3.12-slim` taban imajı, root olmayan kullanıcı, port 8000. Gateway üzerinden adresler: `https://apim-231118006-austriaeast.azure-api.net` + aşağıdaki yol.
 
-Gateway üzerinden adresler şu biçimde: `https://apim-231118006-austriaeast.azure-api.net` + aşağıdaki yol.
-
-<table>
-<tr>
-<td valign="top" width="33%">
-
-#### 🛍️ product-service
-`/product`
-
-| | Yol |
+| Servis | Uç noktalar |
 |---|---|
-| `GET` | `/products` |
-| `GET` | `/products/{id}` |
-| `GET` | `/health` |
+| 🛍️ product `/product` | `GET /products` · `GET /products/{id}` |
+| 🛒 cart `/cart` | `GET /cart/{kullanici}` · `POST /cart/{kullanici}/items` · `DELETE /cart/{kullanici}/items/{id}` · `POST /cart/{kullanici}/checkout` |
+| 💳 payment `/payment` | `GET /payments` · `GET /payments/{kullanici}` · `POST /payments` |
+| Hepsi | `GET /health` |
 
-</td>
-<td valign="top" width="33%">
+Sepete ekleme isteği: `{"product_id": 1, "quantity": 2}`. Her servisin etkileşimli belgesi kendi adresinde `/docs` altında.
 
-#### 🛒 cart-service
-`/cart`
-
-| | Yol |
-|---|---|
-| `GET` | `/cart/{kullanici}` |
-| `POST` | `/cart/{kullanici}/items` |
-| `DELETE` | `/cart/{kullanici}/items/{id}` |
-| `POST` | `/cart/{kullanici}/checkout` |
-| `GET` | `/health` |
-
-</td>
-<td valign="top" width="33%">
-
-#### 💳 payment-service
-`/payment`
-
-| | Yol |
-|---|---|
-| `GET` | `/payments` |
-| `GET` | `/payments/{kullanici}` |
-| `POST` | `/payments` |
-| `GET` | `/health` |
-
-</td>
-</tr>
-</table>
-
-Sepete ekleme isteğinin gövdesi: `{"product_id": 1, "quantity": 2}`. Her servisin otomatik oluşturulan etkileşimli belgesi, servisin kendi adresinde `/docs` altında.
-
-### 🧠 Kod nasıl çalışıyor?
-
-<details>
-<summary><b>🛒 cart-service siparişi kuyruğa nasıl bırakıyor?</b></summary>
-
-<br/>
-
-Checkout çağrıldığında sepet okunur, sipariş JSON olarak `orders` kuyruğuna bırakılır ve sepet boşaltılır. Kullanıcı payment-service'i beklemeden cevabını alır.
-
-```python
-def send_order_to_queue(order: dict):
-    with ServiceBusClient.from_connection_string(SERVICEBUS_CONNECTION) as client:
-        sender = client.get_queue_sender(queue_name=QUEUE_NAME)
-        with sender:
-            sender.send_messages(ServiceBusMessage(json.dumps(order)))
-```
-</details>
-
-<details>
-<summary><b>💳 payment-service kuyruğu nasıl dinliyor?</b></summary>
-
-<br/>
-
-Uygulama açılırken ayrı bir iş parçacığında (thread) sürekli çalışan bir dinleyici başlar. Mesaj gelince ödeme kaydı Cosmos DB'ye yazılır ve mesaj ancak **başarılı işlendikten sonra** kuyruktan silinir. Bir hata olursa mesaj bırakılır ve tekrar denenir; böylece hiçbir sipariş yarıda kaybolmaz.
+- 🛒 **cart-service**, checkout çağrılınca sepeti okur, siparişi JSON olarak `orders` kuyruğuna bırakır ve sepeti boşaltır. Her kullanıcının sepeti Cosmos DB'de tek belgedir (`id = user_id`). Cosmos tanımlı değilse belleğe düşer.
+- 💳 **payment-service**, açılırken ayrı iş parçacığında kuyruk dinleyicisi başlatır. Mesaj ancak **başarılı işlendikten sonra** silinir, hata olursa tekrar denenir:
 
 ```python
 for msg in receiver:
@@ -355,47 +208,15 @@ for msg in receiver:
     except Exception as e:
         receiver.abandon_message(msg)      # başarısızsa tekrar denensin
 ```
-</details>
-
-<details>
-<summary><b>🗄️ Veriler Cosmos DB'de nasıl tutuluyor?</b></summary>
-
-<br/>
-
-Her kullanıcının sepeti tek bir belgedir (`id = user_id`). `upsert_item` belge yoksa oluşturur, varsa günceller. Cosmos bağlantısı tanımlı değilse servis otomatik olarak belleğe düşer ve `/` adresinde `"storage": "memory"` gösterir; böylece yerel test kolaylaşır.
-
-```python
-def save_items(user_id: str, items: list):
-    if container:
-        container.upsert_item({"id": user_id, "user_id": user_id, "items": items})
-    else:
-        memory_carts[user_id] = items
-```
-</details>
-
-### 📁 Depo yapısı
-
-```
-📦 azure-microservices-ecommerce
-├── 🛍️ product-service/      main.py · requirements.txt · Dockerfile
-├── 🛒 cart-service/         main.py · requirements.txt · Dockerfile
-├── 💳 payment-service/      main.py · requirements.txt · Dockerfile
-├── 🧪 scripts/
-│   └── kesintisiz-test.ps1  Kesintisiz güncelleme testi
-├── 🖼️ docs/images/          Diyagramlar ve ekran görüntüleri
-└── 📄 README.md
-```
-
----
 
 <a id="kurulum"></a>
 
 ## 🛠️ 5. Kurulum
 
-Adımlar Windows PowerShell'de **Azure CLI** ve **Docker Desktop** ile uygulandı. Her adımı açmak için başlığına tıklayın.
+Adımlar Windows PowerShell'de **Azure CLI** ve **Docker Desktop** ile uygulandı.
 
 <details>
-<summary><b>1️⃣ Ön koşullar</b></summary>
+<summary><b>1️⃣ Ön koşullar, kaynak grubu ve imajlar</b></summary>
 
 ```powershell
 az login
@@ -403,19 +224,11 @@ az extension add --name containerapp --upgrade
 foreach ($ns in "Microsoft.ContainerRegistry","Microsoft.App","Microsoft.OperationalInsights","Microsoft.DocumentDB","Microsoft.ServiceBus","Microsoft.ApiManagement") {
   az provider register --namespace $ns --wait
 }
-```
-</details>
-
-<details>
-<summary><b>2️⃣ Kaynak grubu, imaj deposu ve imajlar</b></summary>
-
-```powershell
 az group create --name rg-ecommerce-demo --location westeurope
 az acr create --resource-group rg-ecommerce-demo --name acrecommerce231118006 --sku Basic --location switzerlandnorth
 az acr update -n acrecommerce231118006 --admin-enabled true
 az acr login --name acrecommerce231118006
 
-# Güncel sürüm etiketleri: product v2, cart ve payment v4
 $etiketler = [ordered]@{ "product-service" = "v2"; "cart-service" = "v4"; "payment-service" = "v4" }
 foreach ($s in $etiketler.Keys) {
   $img = "acrecommerce231118006.azurecr.io/${s}:$($etiketler[$s])"
@@ -423,19 +236,14 @@ foreach ($s in $etiketler.Keys) {
   docker push $img
 }
 ```
-
-> [!NOTE]
-> Abonelikte ACR Tasks kapalı olduğu için `az acr build` kullanılamadı; imajlar yerelde derlenip gönderildi.
 </details>
 
 <details>
-<summary><b>3️⃣ Mesaj kuyruğu ve veritabanı</b></summary>
+<summary><b>2️⃣ Mesaj kuyruğu, veritabanı ve servisler</b></summary>
 
 ```powershell
 az servicebus namespace create -g rg-ecommerce-demo -n sb-ecommerce-231118006 --location switzerlandnorth --sku Basic
 az servicebus queue create -g rg-ecommerce-demo --namespace-name sb-ecommerce-231118006 -n orders
-
-# En az yetki: cart yalnızca gönderir, payment yalnızca okur
 az servicebus namespace authorization-rule create -g rg-ecommerce-demo --namespace-name sb-ecommerce-231118006 -n cart-send --rights Send
 az servicebus namespace authorization-rule create -g rg-ecommerce-demo --namespace-name sb-ecommerce-231118006 -n payment-listen --rights Listen
 
@@ -443,28 +251,17 @@ az cosmosdb create -n cosmos-231118006-polandcentral -g rg-ecommerce-demo --loca
 az cosmosdb sql database create --account-name cosmos-231118006-polandcentral -g rg-ecommerce-demo -n ecommerce --throughput 400
 az cosmosdb sql container create --account-name cosmos-231118006-polandcentral -g rg-ecommerce-demo --database-name ecommerce -n payments --partition-key-path "/user_id"
 az cosmosdb sql container create --account-name cosmos-231118006-polandcentral -g rg-ecommerce-demo --database-name ecommerce -n carts --partition-key-path "/user_id"
-```
-</details>
 
-<details>
-<summary><b>4️⃣ Container Apps ortamı ve servisler</b></summary>
-
-```powershell
 az containerapp env create -n ecommerce-env -g rg-ecommerce-demo --location switzerlandnorth
-
 $acrpass    = (az acr credential show -n acrecommerce231118006 --query "passwords[0].value" -o tsv).Trim()
 $cartsb     = az servicebus namespace authorization-rule keys list -g rg-ecommerce-demo --namespace-name sb-ecommerce-231118006 -n cart-send --query primaryConnectionString -o tsv
 $paysb      = az servicebus namespace authorization-rule keys list -g rg-ecommerce-demo --namespace-name sb-ecommerce-231118006 -n payment-listen --query primaryConnectionString -o tsv
 $cosmosconn = az cosmosdb keys list --type connection-strings -n cosmos-231118006-polandcentral -g rg-ecommerce-demo --query "connectionStrings[0].connectionString" -o tsv
 
-# product-service (bağlantı bilgisi gerektirmez)
 az containerapp create -n product-service -g rg-ecommerce-demo --environment ecommerce-env `
   --image acrecommerce231118006.azurecr.io/product-service:v2 --target-port 8000 --ingress external `
-  --registry-server acrecommerce231118006.azurecr.io --registry-username acrecommerce231118006 --registry-password $acrpass `
-  --min-replicas 1
+  --registry-server acrecommerce231118006.azurecr.io --registry-username acrecommerce231118006 --registry-password $acrpass --min-replicas 1
 
-# cart-service ve payment-service: bağlantılar secret olarak verilir,
-# her servis Service Bus'a yalnızca kendi kısıtlı anahtarıyla bağlanır
 $sbAnahtarlari = @{ "cart-service" = $cartsb; "payment-service" = $paysb }
 foreach ($s in $sbAnahtarlari.Keys) {
   az containerapp create -n $s -g rg-ecommerce-demo --environment ecommerce-env `
@@ -477,14 +274,13 @@ foreach ($s in $sbAnahtarlari.Keys) {
 </details>
 
 <details>
-<summary><b>5️⃣ API Management</b></summary>
+<summary><b>3️⃣ API Management, doğrulama ve temizlik</b></summary>
 
 ```powershell
 az apim create -n apim-231118006-austriaeast -g rg-ecommerce-demo --location austriaeast `
   --publisher-name "Nisa Naz Korkmaz" --publisher-email 231118006@samsun.edu.tr --sku-name Consumption
 
-$apim = "apim-231118006-austriaeast"
-$base = "proudplant-a39be68f.switzerlandnorth.azurecontainerapps.io"
+$apim = "apim-231118006-austriaeast"; $base = "proudplant-a39be68f.switzerlandnorth.azurecontainerapps.io"
 $servisler = [ordered]@{ "product" = "product-service"; "cart" = "cart-service"; "payment" = "payment-service" }
 foreach ($yol in $servisler.Keys) {
   $app = $servisler[$yol]
@@ -495,31 +291,16 @@ foreach ($yol in $servisler.Keys) {
       --operation-id "$($m.ToLower())-all" --url-template "/*" --method $m --display-name "$m (tum yollar)"
   }
 }
-```
-</details>
 
-<details>
-<summary><b>6️⃣ Hızlı doğrulama</b></summary>
-
-```powershell
+# Doğrulama ve temizlik
 $gw = "https://apim-231118006-austriaeast.azure-api.net"
 Invoke-RestMethod "$gw/product/products"
 Invoke-RestMethod -Method Post -Uri "$gw/cart/cart/deneme/items" -ContentType "application/json" -Body '{"product_id": 1, "quantity": 1}'
 Invoke-RestMethod -Method Post -Uri "$gw/cart/cart/deneme/checkout"
-Start-Sleep -Seconds 10
-Invoke-RestMethod "$gw/payment/payments/deneme"
+Start-Sleep -Seconds 10; Invoke-RestMethod "$gw/payment/payments/deneme"
+# az group delete --name rg-ecommerce-demo --yes
 ```
 </details>
-
-<details>
-<summary><b>🧹 Temizlik</b></summary>
-
-```powershell
-az group delete --name rg-ecommerce-demo --yes
-```
-</details>
-
----
 
 <a id="testler"></a>
 
@@ -528,8 +309,7 @@ az group delete --name rg-ecommerce-demo --yes
 <a id="test-kuyruk"></a>
 
 ### 6.1 📨 Ödeme servisi kapalıyken sipariş kaybolmuyor
-
-**Senaryo:** payment-service portaldan durduruldu. Bu sırada üç kullanıcı (`demo1`, `demo2`, `demo3`) sipariş verdi. Ardından payment-service yeniden başlatıldı.
+payment-service durduruldu, üç kullanıcı (`demo1`, `demo2`, `demo3`) sipariş verdi ve servis yeniden başlatıldı.
 
 | Adım | Gözlem |
 |---|---|
@@ -538,252 +318,106 @@ az group delete --name rg-ecommerce-demo --yes
 | 🟢 payment yeniden başlatıldı | Üç ödeme de **aynı saniyede** işlendi (`"source": "queue"`) |
 | 📭 Kuyruktaki mesaj sayısı | **0**: bekleyen veya kaybolan sipariş yok |
 
-> [!TIP]
-> **Sonuç:** Servislerden biri çalışmıyorken bile kullanıcı siparişini verebildi ve hiçbir sipariş kaybolmadı. Kuyruk, servisler arasında bir tampon görevi gördü.
-
-<p align="center">
-  <img src="docs/images/servicebus.png" alt="orders kuyruğu: aktif, 0 bekleyen mesaj" width="90%"><br/>
-  <sub>📸 Testlerden sonra <code>orders</code> kuyruğu: aktif, bekleyen ve teslim edilemeyen mesaj yok</sub>
-</p>
-
 <a id="test-kalicilik"></a>
 
 ### 6.2 🗄️ Servisler yeniden başlatıldığında veri kaybolmuyor
-
-**Senaryo:** `kalici1` kullanıcısının sepetine ürün eklendi (checkout yapılmadan), `kalici2` sipariş verdi. Ardından cart-service ve payment-service **tamamen durdurulup yeniden başlatıldı**.
+`kalici1` kullanıcısının sepetine ürün eklendi, `kalici2` sipariş verdi; ardından cart-service ve payment-service **durdurulup yeniden başlatıldı**.
 
 | Veri | Yeniden başlatma öncesi | Yeniden başlatma sonrası |
 |---|---|---|
 | 🛒 `kalici1` sepeti | ürün 3 · 2 adet | ürün 3 · 2 adet ✅ |
 | 💳 `kalici2` ödemesi | `3c694b21-...` · 100 TL | `3c694b21-...` · 100 TL ✅ |
 
-> [!WARNING]
-> **Önceki durumla karşılaştırma:** Cosmos DB eklenmeden önce veriler konteynerin belleğinde tutuluyordu ve payment-service yeniden başlatıldığında önceki ödeme kaydı kaybolmuştu. Cosmos DB'den sonra aynı işlem hiçbir veri kaybına yol açmadı.
-
-<p align="center">
-  <img src="docs/images/kalicilik-testi.png" alt="Yeniden başlatma sonrası sepet ve ödeme verileri" width="90%"><br/>
-  <sub>📸 Servisler durdurulup başlatıldıktan sonra: sepet ve ödeme yerinde</sub>
-</p>
-
-<p align="center">
-  <img src="docs/images/cosmos.png" alt="Cosmos DB Veri Gezgini'nde payments kayıtları" width="90%"><br/>
-  <sub>📸 Cosmos DB Veri Gezgini: açık olan kayıt, yeniden başlatma testinden sağ çıkan <code>kalici2</code> ödemesi</sub>
-</p>
+<table>
+<tr>
+<td width="33%" align="center"><img src="docs/images/servicebus.png" alt="orders kuyruğu" width="95%"><br/><sub>📸 6.1: 0 bekleyen mesaj</sub></td>
+<td width="33%" align="center"><img src="docs/images/kalicilik-testi.png" alt="Yeniden başlatma sonrası" width="95%"><br/><sub>📸 6.2: veriler yerinde</sub></td>
+<td width="33%" align="center"><img src="docs/images/cosmos.png" alt="Cosmos DB kayıtları" width="95%"><br/><sub>📸 6.2: Cosmos DB kaydı</sub></td>
+</tr>
+</table>
 
 <a id="test-kesintisiz"></a>
 
 ### 6.3 🔄 Tek servis güncellenirken diğerleri kesintisiz çalışıyor
-
-**Senaryo:** [`scripts/kesintisiz-test.ps1`](scripts/kesintisiz-test.ps1) 240 saniye boyunca gateway üzerinden üç servise sürekli istek attı. Test sürerken product-service **v1'den v2'ye** güncellendi (v2'de kataloğa yeni bir ürün eklendi).
-
-```powershell
-# Pencere 1: testi başlat
-powershell -ExecutionPolicy Bypass -File .\scripts\kesintisiz-test.ps1
-# Pencere 2: test sürerken güncelle
-az containerapp update -n product-service -g rg-ecommerce-demo --image acrecommerce231118006.azurecr.io/product-service:v2
-```
+[`scripts/kesintisiz-test.ps1`](scripts/kesintisiz-test.ps1) 240 saniye boyunca üç servise sürekli istek attı. Test sürerken product-service **v1'den v2'ye** güncellendi.
 
 ```text
 13:49:20  product-service artik v1 cevap veriyor (4 urun)
 13:49:53  product-service artik v2 cevap veriyor (5 urun)
-
 ===== SONUC =====
 product  toplam:  380  basarili:  380  hatali:   0
 cart     toplam:  380  basarili:  380  hatali:   0
 payment  toplam:  380  basarili:  380  hatali:   0
 ```
 
-| Ölçüt | Değer |
-|---|---|
-| 📮 Toplam istek | **1140** |
-| ❌ Başarısız istek | **0** |
-| ⏱️ Güncelleme komutundan yeni sürümün yayına girmesine | **~15 saniye** |
-| 🛒💳 cart ve payment'ın etkilenmesi | **Yok** |
+**Sonuç:** **1140 istekte 0 hata**. Yeni sürüm ~15 saniyede yayına girdi; Container Apps yeni kopya hazır olunca trafiği aktardı ve `min-replicas 1` kesintiyi önledi.
 
-<p align="center"><img src="docs/images/kesintisiz-test.png" alt="Kesintisiz güncelleme testi" width="90%"><br><sub>Video çekimi sırasında tekrarlanan test (90 sn): v1 → v2 geçişi, 420 istek, 0 hata</sub></p>
-
-> [!NOTE]
-> **Neden kesinti olmadı?** Container Apps yeni sürümü önce ayrı bir kopya olarak başlatır; yeni kopya hazır olana kadar trafik eski sürümde kalır, ardından trafik yeni sürüme aktarılır ve eski kopya kapatılır. `min-replicas 1` ayarı servisin hiçbir anda sıfır kopyaya düşmemesini sağlar. Mikroservis yapısı sayesinde güncelleme yalnızca product-service'i etkiler.
-
----
+<p align="center"><img src="docs/images/kesintisiz-test.png" alt="Kesintisiz güncelleme testi" width="46%"><br><sub>Video çekimi sırasında tekrarlanan test (90 sn): v1 → v2 geçişi, 420 istek, 0 hata</sub></p>
 
 <a id="maliyet"></a>
 
 ## 💰 7. Maliyet analizi
 
-> [!IMPORTANT]
-> Rakamlar **10 Aralık 2026** itibarıyladır. Azure maliyet verisini 8-24 saat gecikmeyle işler.
+Rakamlar **10 Aralık 2026** itibarıyladır (Azure maliyet verisini 8-24 saat gecikmeyle işler).
 
-| Servis | Ücretlendirme modeli | Ücretsiz kısım | 10 Aralık itibarıyla |
-|---|---|---|---:|
-| 🏷️ Container Registry (Basic) | Günlük sabit ücret | Yok | $0,09 |
-| 📨 Service Bus (Basic) | İşlem başına | Yok (çok düşük birim fiyat) | < $0,01 |
-| 📊 Log Analytics | Alınan GB başına | Aylık 5 GB | $0,00 |
-| 📦 Container Apps | vCPU-saniye, bellek GB-saniye | Aylık 180.000 vCPU-sn, 360.000 GB-sn, 2 milyon istek | henüz yansımadı |
-| 🗄️ Cosmos DB | Ücretsiz katman | 1000 RU/s, 25 GB | henüz yansımadı |
-| 🚪 API Management (Consumption) | Çağrı başına | Aylık 1 milyon çağrı | henüz yansımadı |
-| **Toplam** | | | **$0,09 / $100 kredi** |
+| Servis | Ücretsiz kısım | 10 Aralık | Servis | Ücretsiz kısım | 10 Aralık |
+|---|---|---:|---|---|---:|
+| 🏷️ Container Registry | Yok (günlük sabit) | $0,09 | 📦 Container Apps | 180k vCPU-sn, 2M istek | henüz yansımadı |
+| 📨 Service Bus (Basic) | Yok | < $0,01 | 🗄️ Cosmos DB | 1000 RU/s, 25 GB | henüz yansımadı |
+| 📊 Log Analytics | Aylık 5 GB | $0,00 | 🚪 API Management | Aylık 1M çağrı | henüz yansımadı |
 
-<p align="center">
-  <img src="docs/images/maliyet.png" alt="Kaynak grubu maliyet analizi" width="90%"><br/>
-  <sub>📸 <code>rg-ecommerce-demo</code> maliyet analizi: toplam $0,09</sub>
-</p>
+**Toplam:** **$0,09 / $100 kredi**. Aylık 20 USD bütçe uyarısı tanımlandı; demo dışı `min-replicas 0` ile maliyet neredeyse sıfıra iner.
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="docs/images/ogrenci-kredisi.png" alt="Azure for Students kredisi" width="100%"><br/><sub>🎓 Azure for Students: 100 USD kredi, 365 gün</sub></td>
-<td width="50%" align="center"><img src="docs/images/butce.png" alt="Aylık bütçe" width="100%"><br/><sub>🔔 Abonelikte aylık 20 USD bütçe ve e-posta uyarısı</sub></td>
+<td width="33%" align="center"><img src="docs/images/maliyet.png" alt="Maliyet analizi" width="95%"><br/><sub>📸 Toplam $0,09</sub></td>
+<td width="33%" align="center"><img src="docs/images/ogrenci-kredisi.png" alt="Öğrenci kredisi" width="95%"><br/><sub>🎓 100 USD kredi</sub></td>
+<td width="33%" align="center"><img src="docs/images/butce.png" alt="Aylık bütçe" width="95%"><br/><sub>🔔 20 USD bütçe uyarısı</sub></td>
 </tr>
 </table>
-
-**Maliyeti düşük tutmak için alınan önlemler:**
-
-- 🔔 Abonelikte **aylık 20 USD bütçe** ve e-posta uyarısı tanımlandı.
-- 🆓 Saatlik ücretli katmanlar (API Management Developer, sağlanmış yüksek kapasiteli Cosmos DB) yerine kullanım bazlı ve ücretsiz katmanlar seçildi.
-- 🤏 Konteynerler en küçük boyutta (0,25 vCPU, 0,5 GB) çalıştırıldı.
-- 🧹 Tüm kaynaklar tek kaynak grubunda; proje bitince `az group delete` ile silinecek.
-
-> [!TIP]
-> `min-replicas 1` her servisin sürekli bir kopyasının çalışmasına yol açar: soğuk başlatmayı önler ama ücretsiz kotanın daha hızlı tükenmesine neden olabilir. Demo dönemi dışında `min-replicas 0` yapılarak maliyet neredeyse sıfıra indirilebilir.
-
----
 
 <a id="guvenlik"></a>
 
 ## 🔐 8. Güvenlik
 
-| | Önlem | Ayrıntı |
-|:---:|---|---|
-| 🙈 | **Kodda şifre yok** | Service Bus ve Cosmos DB bağlantı bilgileri Container Apps **secret** olarak saklanıyor ve ortam değişkenleriyle (`secretref:`) servislere veriliyor. |
-| 🔑 | **En az yetki ilkesi** | cart-service'in anahtarı (`cart-send`) sadece mesaj **gönderebilir**, payment-service'in anahtarı (`payment-listen`) sadece **okuyabilir**. Tam yetkili ana anahtar hiçbir serviste kullanılmıyor. Bir servisin anahtarı ele geçirilse bile kuyruk yönetilemez veya silinemez. |
-| 🔄 | **Kesintisiz anahtar yenileme** | Geliştirme sırasında açığa çıkan ACR parolası ve Service Bus ana anahtarı yenilendi (aşağıda). |
-| 👤 | **Root olmayan konteyner** | Dockerfile'larda `appuser` adında yetkisiz bir kullanıcı oluşturulup uygulama bu kullanıcıyla çalıştırılıyor. |
-| 🔒 | **Yalnızca HTTPS** | Container Apps ve API Management yalnızca HTTPS'e açık (`allowInsecure: false`, `--protocols https`). |
-| 🏷️ | **Özel imaj deposu** | İmajlar herkese açık değil; ACR'den yalnızca kimlik bilgisiyle çekilebiliyor. |
-| 📱 | **Çok faktörlü doğrulama** | Okul hesabında MFA zorunlu; Azure CLI işlemleri MFA ile doğrulanmış oturumla yapıldı. |
-
-<p align="center">
-  <img src="docs/images/servicebus-yetkiler.png" alt="Service Bus paylaşılan erişim ilkeleri" width="90%"><br/>
-  <sub>📸 Servise özel anahtarlar: <code>cart-send</code> yalnızca Gönder, <code>payment-listen</code> yalnızca Dinle</sub>
-</p>
-
-### 🔄 Anahtar yenileme nasıl yapıldı?
-
-Anahtarlar servisler hiç kesintiye uğramadan yenilendi. Sıralama önemli: **önce yeniyi devreye al, sonra eskiyi iptal et.** Tersi yapılırsa servisler bağlantıyı kaybeder.
-
-```mermaid
-flowchart LR
-    A["1️⃣ Kullanılmayan ikinci<br/>ACR parolasını yenile"] --> B["2️⃣ Servislere yeni<br/>parolayı ver"]
-    B --> C["3️⃣ Servise özel kısıtlı<br/>Service Bus anahtarları"]
-    C --> D["4️⃣ Yeni sürümle<br/>yeniden başlat"]
-    D --> E{"5️⃣ Uçtan uca<br/>test geçti mi?"}
-    E -->|evet| F["6️⃣ Eski parola ve<br/>anahtarları iptal et"]
-    F --> G["7️⃣ Tekrar test ✅<br/>Eskiye bağımlılık yok"]
-    E -->|hayır| B
-    classDef s fill:#e0f2fe,stroke:#0ea5e9,color:#0c4a6e
-    classDef q fill:#fef3c7,stroke:#f59e0b,color:#78350f
-    classDef ok fill:#dcfce7,stroke:#22c55e,color:#14532d
-    class A,B,C,D s
-    class E q
-    class F,G ok
-```
-
----
+| Önlem | Ayrıntı |
+|---|---|
+| 🙈 **Kodda şifre yok** | Service Bus ve Cosmos DB bağlantı bilgileri Container Apps **secret** olarak saklanıyor, `secretref:` ile veriliyor. |
+| 🔑 **En az yetki ilkesi** | cart-service yalnızca **gönderir** (`cart-send`), payment-service yalnızca **okur** (`payment-listen`). Tam yetkili anahtar kullanılmıyor. |
+| 🔄 **Kesintisiz anahtar yenileme** | Açığa çıkan ACR parolası ve Service Bus anahtarı yenilendi; yeni anahtar devreye alınıp test geçince eskiler iptal edildi. |
+| 👤 **Root olmayan konteyner** | Uygulamalar `appuser` adında yetkisiz bir kullanıcıyla çalışıyor. |
+| 🔒 **HTTPS & MFA** | Tüm trafik HTTPS ve özel ACR üzerinden; okul hesabında MFA zorunlu. |
 
 <a id="sorunlar"></a>
 
 ## 🧩 9. Karşılaşılan sorunlar ve çözümleri
 
-Projenin en öğretici kısmı burasıydı. Her sorun, gerçek bir bulut ortamında karşılaşılabilecek bir durumu temsil ediyor.
-
-<details open>
-<summary><b>☁️ Abonelik ve bölge kısıtları</b></summary>
-
-| Sorun | Neden | Çözüm |
-|---|---|---|
-| Hiçbir bölgede kaynak oluşturulamadı (`RequestDisallowedByAzure`) | Abonelik politikası yalnızca 5 bölgeye izin veriyor | `az policy assignment list` ile izinli bölgeler bulundu |
-| CLI ile kaynak oluşturma MFA hatası (`AADSTS50076`) | Okul kiracısı MFA'yı zorunlu tutuyor | `az login --use-device-code --tenant ...` ile MFA'lı oturum |
-| `NotRegistered` hataları | Yeni abonelikte kaynak sağlayıcıları kayıtlı değildi | `az provider register --wait` |
-| Cosmos DB oluşturulamadı (`ServiceUnavailable`) | İsviçre ve Avusturya'da kapasite kısıtı | Hesap Polonya Orta'da oluşturuldu |
-| API Management Consumption oluşturulamadı | Katman İsviçre ve Polonya'da sunulmuyor | Gateway Avusturya Doğu'da kuruldu |
-| Başarısız deneme sonrası aynı isim başka bölgede kullanılamadı | Yarım kalan kayıt ismi rezerve ediyordu | Her bölge denemesinde farklı isim kullanıldı, yarım kayıtlar silindi |
-
-</details>
-
-<details>
-<summary><b>📦 Container Apps ve ACR</b></summary>
-
-| Sorun | Neden | Çözüm |
-|---|---|---|
-| `az acr build` reddedildi | Abonelikte ACR Tasks kapalı | Yerelde `docker build` + `docker push` |
-| Managed identity ile ACR'ye bağlanılamadı | Express ortamı desteklemiyor | ACR yönetici kullanıcısı, parola secret olarak |
-| Başarısız güncellemelerden sonra "imaj bulunamadı" | Uygulama bozuk bir sürüm durumunda takıldı | Uygulama silinip aynı adla yeniden oluşturuldu; adres değişmedi |
-| `revision restart` çalışmadı | Express ortamı desteklemiyor | Azure REST API ile durdur/başlat |
-| Secret değişikliği çalışan servise yansımadı | Secret'lar konteyner başlarken okunuyor | Ortam değişkeni güncellenerek yeni sürüm başlatıldı; servis kesilmedi |
-
-</details>
-
-<details>
-<summary><b>🐛 Uygulama hataları</b></summary>
-
-| Sorun | Neden | Çözüm |
-|---|---|---|
-| Kuyruk entegrasyonundan sonra ödemeler görünmüyordu | Klasörde eski `main.py` kalmış, v2 etiketiyle **eski kod** paketlenmişti | Servislerin `/` adresindeki **sürüm bilgisiyle** tespit edildi, doğru dosyalarla yeniden dağıtıldı |
-| Servis yeniden başlayınca sepet ve ödemeler kayboluyordu | Veriler konteyner belleğindeydi | Cosmos DB entegrasyonu ([6.2](#test-kalicilik)) |
-| Loglarda uygulama çıktıları görünmüyordu | Python konteynerde `print` çıktısını tamponluyordu | `PYTHONUNBUFFERED=1` ortam değişkeni |
-| Test sırasında checkout ekleme isteğinden önce işlendi | Test istekleri aynı anda gönderilmişti | Testler PowerShell ile sıralı çalıştırıldı |
-
-> [!NOTE]
-> ACR'de cart-service'in 4 etiketi var: **v1** temel sürüm, **v2** kuyruk eklemesi için etiketlendi ama yanlışlıkla eski kodla paketlendi, **v3** doğru kuyruk kodu, **v4** Cosmos DB eklemesi.
-
-</details>
-
-<details>
-<summary><b>🔐 Güvenlik</b></summary>
-
-| Sorun | Neden | Çözüm |
-|---|---|---|
-| ACR parolası ve Service Bus anahtarı açığa çıktı | Hata ayıklama çıktılarında görünmeleri | Kesintisiz şekilde yenilendi, servislere kısıtlı yetkili ayrı anahtarlar verildi ([Bölüm 8](#guvenlik)) |
-
-</details>
-
----
+| Sorun ve nedeni | Çözüm |
+|---|---|
+| ☁️ `RequestDisallowedByAzure`: abonelik politikası 5 bölgeye izin veriyor | `az policy assignment list` ile izinli bölgeler bulundu |
+| ☁️ `AADSTS50076`: okul kiracısı MFA zorunlu | `az login --use-device-code --tenant ...` ile oturum |
+| ☁️ `NotRegistered`: kaynak sağlayıcıları kayıtlı değildi | `az provider register --wait` |
+| ☁️ Cosmos DB (kapasite) ve APIM (katman yok) ilk bölgede açılamadı | Polonya Orta ve Avusturya Doğu'da kuruldu |
+| 📦 `az acr build` reddedildi: ACR Tasks kapalı | Yerelde `docker build` + `docker push` |
+| 📦 Managed identity / `revision restart` Express'te desteklenmiyor | ACR parolası secret; durdur/başlat için REST API |
+| 📦 Başarısız güncellemelerden sonra "imaj bulunamadı" | Uygulama silinip aynı adla oluşturuldu |
+| 🐛 v2 etiketiyle yanlışlıkla **eski kod** paketlenmişti | `/` adresindeki sürüm bilgisiyle tespit edildi, yeniden dağıtıldı |
+| 🐛 Yeniden başlatınca veriler kayboluyordu (bellek) | Cosmos DB entegrasyonu ([6.2](#test-kalicilik)) |
 
 <a id="sinirlamalar"></a>
 
 ## 🌱 10. Sınırlamalar ve geliştirme önerileri
 
-| | Sınırlama | Öneri |
-|:---:|---|---|
-| 🚪 | Container Apps adresleri hâlâ herkese açık; gateway atlanarak servislere doğrudan ulaşılabilir | Servisleri iç ağa (internal ingress) almak veya yalnızca gateway trafiğine izin vermek |
-| 🔓 | API'ler anahtarsız açık | API Management abonelik anahtarı ve istek sınırlama (rate limit) politikası |
-| 🔑 | Bağlantılar hâlâ anahtar tabanlı (kısıtlı da olsa) | Key Vault veya managed identity ile anahtarsız kimlik doğrulama (Express ortamı bunu tam desteklemiyor) |
-| 🛍️ | Ürün kataloğu kodda sabit | Kataloğu da Cosmos DB'ye taşımak |
-| 🌍 | Gateway, servisler ve veritabanı üç farklı bölgede | Kısıtlar kalkınca tümünü tek bölgede toplamak |
-| 🤖 | Otomatik dağıtım hattı yok | GitHub Actions ile her `push`'ta derleme ve dağıtım |
-| 💳 | Ödeme tutarı ürün başına 100 TL varsayılıyor | Gerçek fiyatı product-service'ten almak |
+| Sınırlama | Öneri |
+|---|---|
+| 🚪 Gateway atlanarak servislere doğrudan ulaşılabilir | Servisleri iç ağa (internal ingress) almak |
+| 🔓 API'ler anahtarsız açık | API Management abonelik anahtarı ve rate limit politikası |
+| 🔑 Bağlantılar anahtar tabanlı | Key Vault veya managed identity |
+| 🛍️ Katalog sabit, ödeme tutarı 100 TL varsayılıyor | Kataloğu Cosmos DB'ye taşımak, fiyatı product-service'ten almak |
+| 🌍 Kaynaklar üç bölgede · Otomatik CI/CD yok | Tek bölgede toplamak · GitHub Actions hattı |
 
----
 <a id="yapay-zeka"></a>
 
 ## 🤖 11. Yapay zekâ kullanım beyanı
 
-Bu projede **Claude (Anthropic)** yapay zekâ asistanı kullanılmıştır. Kullanıldığı kısımlar:
-
-- 🗺️ Proje yol haritasının ve mimarinin planlanması
-- 💻 Servis kodlarının (FastAPI), Dockerfile'ların ve test betiğinin ilk taslakları
-- ⌨️ Azure CLI komutlarının hazırlanması
-- 🔍 Kurulum sırasında alınan hataların (bölge politikası, MFA, sağlayıcı kaydı, kapasite kısıtları, yanlış sürüm dağıtımı) teşhis edilmesi
-- 📝 Bu README'nin taslağı, diyagramlar ve görseller
-
-Azure hesabının ve kaynaklarının oluşturulması, komutların çalıştırılması, testlerin yürütülmesi, sonuçların doğrulanması, ekran görüntülerinin alınması ve kodun incelenmesi öğrenci tarafından yapılmıştır. Rapordaki tüm ölçüm sonuçları projenin kendi Azure ortamında alınmıştır.
-
----
-
-<div align="center">
-
-**☁️ Bulut Bilişim · Proje 6 · 2026**
-
-<sub>Nisa Naz Korkmaz · 231118006 · Samsun Üniversitesi</sub>
-
-</div>
+Bu projede **Claude (Anthropic)** yapay zekâ asistanı kullanılmıştır: proje yol haritası ve mimari planlama, FastAPI servis/Dockerfile/test betiği ilk taslakları, Azure CLI komutlarının hazırlanması, kurulum hatalarının teşhisi ve bu README'nin taslağı/diyagramları.
