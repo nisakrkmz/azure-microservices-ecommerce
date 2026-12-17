@@ -764,57 +764,9 @@ Projenin en öğretici kısmı burasıydı. Her sorun, gerçek bir bulut ortamı
 | 💳 | Ödeme tutarı ürün başına 100 TL varsayılıyor | Gerçek fiyatı product-service'ten almak |
 
 ---
-
-<a id="hikaye"></a>
-
-## 🗓️ 11. Projenin hikâyesi
-
-```mermaid
-timeline
-    title Projenin gelişimi
-    Kasım 2026 : Proje planı ve yol haritası
-               : Bulut hesabı denemeleri (Azure, AWS, Google Cloud)
-    9 Aralık   : Azure for Students hesabı, bütçe ve kaynak grubu
-               : product-service yazıldı, Docker'da test edildi
-               : ACR ve Container Apps, ilk canlı URL
-               : cart ve payment servisleri canlıda
-               : Service Bus kuyruğu kuruldu
-    10 Aralık  : Kuyruk hatası teşhisi (yanlış sürüm) ve düzeltme
-               : "Servis kapalıyken sipariş kaybolmaz" demosu
-               : GitHub deposu, Cosmos DB ve kalıcılık testi
-               : API Management ile tek giriş noktası
-               : Kesintisiz güncelleme testi (1140/1140)
-               : Kısıtlı anahtarlar ve anahtar yenileme
-```
-
----
-
-## 🖼️ Ekran görüntüleri
-
-<table>
-<tr>
-<td width="50%" align="center"><img src="docs/images/kaynaklar.png" alt="Kaynaklar" width="100%"><br/><sub>Kaynak grubu</sub></td>
-<td width="50%" align="center"><img src="docs/images/containerapps.png" alt="Container Apps" width="100%"><br/><sub>Container Apps uygulamaları</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/images/acr.png" alt="ACR" width="100%"><br/><sub>ACR sürüm etiketleri</sub></td>
-<td align="center"><img src="docs/images/apim.png" alt="API Management" width="100%"><br/><sub>API Management</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/images/servicebus.png" alt="Service Bus" width="100%"><br/><sub>Service Bus kuyruğu</sub></td>
-<td align="center"><img src="docs/images/servicebus-yetkiler.png" alt="Service Bus yetkiler" width="100%"><br/><sub>Kısıtlı erişim anahtarları</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/images/cosmos.png" alt="Cosmos DB" width="100%"><br/><sub>Cosmos DB kayıtları</sub></td>
-<td align="center"><img src="docs/images/maliyet.png" alt="Maliyet" width="100%"><br/><sub>Maliyet analizi</sub></td>
-</tr>
-</table>
-
----
-
 <a id="yapay-zeka"></a>
 
-## 🤖 12. Yapay zekâ kullanım beyanı
+## 🤖 11. Yapay zekâ kullanım beyanı
 
 Bu projede **Claude (Anthropic)** yapay zekâ asistanı kullanılmıştır. Kullanıldığı kısımlar:
 
